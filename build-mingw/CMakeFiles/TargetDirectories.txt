@@ -1,3 +1,0 @@
-C:/Users/sbayr/OneDrive/Desktop/Cpp-Data-Visualiser/build-mingw/CMakeFiles/Cpp-Data-Visualiser.dir
-C:/Users/sbayr/OneDrive/Desktop/Cpp-Data-Visualiser/build-mingw/CMakeFiles/edit_cache.dir
-C:/Users/sbayr/OneDrive/Desktop/Cpp-Data-Visualiser/build-mingw/CMakeFiles/rebuild_cache.dir
