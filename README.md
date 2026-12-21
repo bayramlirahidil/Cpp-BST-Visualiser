@@ -1,6 +1,3 @@
-A project focused on implementing and exploring fundamental data structures and algorithms. The project is being developed over time, starting with a Binary Search Tree (BST) implementation. Additional data structures and algorithms will be added in future steps. 
-
-Current implementation: Binary Search Tree
 The current version includes a BST implemented in C++.
 
 Supported Operations:
