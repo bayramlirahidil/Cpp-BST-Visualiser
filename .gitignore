@@ -1,3 +1,5 @@
 build/
 build-mingw/
 *.exe
+.idea/
+cmake-build-*/

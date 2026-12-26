@@ -1,4 +1,5 @@
 #include "BST.h"
+vector<pair<int, pair<int, int>>>all;
 int BST::insert(int x, int idx, int lst)
 {
     if(idx == -1)
@@ -30,6 +31,17 @@ bool BST::search(int x, int idx)
         return search(x, v[idx].right);
     else
         return true;
+}
+vector<pair<int, pair<int, int>>> BST::getNodes()
+{
+    vector<pair<int, pair<int, int>>>all;
+    for (auto u : v)
+        all.push_back({u.val, {u.left, u.right}});
+    return all;
+}
+int BST::getRoot()
+{
+    return root;
 }
 int BST::find(int x, int idx)
 {

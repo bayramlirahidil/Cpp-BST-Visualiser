@@ -16,6 +16,8 @@ class BST{
         pair<int, int> getSuccessor(int idx);
         void _delete(int x);
     public:
+        vector<pair<int, pair<int, int>>>getNodes();
+        int getRoot();
         void insert(int x);
         bool search(int x);
         int find(int x);
