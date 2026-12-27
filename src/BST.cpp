@@ -114,9 +114,7 @@ pair<int, int> BST::getSuccessor(int idx)
 }
 void BST::_delete(int x)
 {
-    if(!search(x, root))
-        throw runtime_error("Element does not exist.");
-    else
+    if(search(x, root))
     {
         int idx = find(x, root);
         if(idx == root)
