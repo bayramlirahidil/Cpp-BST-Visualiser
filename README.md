@@ -28,6 +28,3 @@ How to Run:
 3. Configure the project using CMake.
 4. Build the project.
 5. Run the generated executable.
-
-Project Status
-Currently under development. 
