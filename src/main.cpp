@@ -9,6 +9,8 @@ vector<bool>colors;
 string type;
 long long val;
 bool newoperation = false;
+condition_variable cv;
+bool operationDone = false;
 mutex mtx;
 void traverse(int node, int val) {
     if (node == -1)
@@ -57,9 +59,9 @@ void input() {
         else if (Type == "Maximum" || Type == "Minimum" || Type == "4" || Type == "5" || Type == "maximum" || Type == "minimum") {
             flag = true;
         }
-        else if (Type == "Exit" || Type == "7" || Type == "exit") {
+        else if (Type == "Exit" || Type == "6" || Type == "exit") {
             cout << "Bye! \n";
-            return;
+            flag = true;
         }
         if (!flag) {
             cout << "Invalid operation. Try again." << endl;
@@ -70,6 +72,12 @@ void input() {
         type = Type;
         newoperation = flag;
         mtx.unlock();
+        if (Type == "Exit" || Type == "exit" || Type == "6") {
+            return;
+        }
+        unique_lock<mutex>lock(mtx);
+        cv.wait(lock, [] {return operationDone; });
+        operationDone = false;
     }
 }
 int main()
@@ -113,8 +121,14 @@ int main()
             Type = "";
         }
         if (Type == "Delete" || Type == "2" || Type == "delete") {
-            tree.deleteNode(Val);
-            Type = "";
+            if (!tree.search(Val)) {
+                cout << "Element not found!" << endl;
+                Type = "";
+            }
+            else {
+                tree.deleteNode(Val);
+                Type = "";
+            }
         }
         if (Type == "Search" || Type == "3" || Type == "search") {
             if (!tree.search(Val)) {
@@ -125,16 +139,34 @@ int main()
                 traverse(root, Val);
         }
         if (Type == "Maximum" || Type == "4" || Type == "maximum") {
-            cout << "Maximum element in the tree: " << tree.maximum() << endl;
-            Type = "";
+            if (root == -1) {
+                cout << "Tree is empty!" << endl;
+                Type = "";
+            }
+            else {
+                cout << "Maximum element in the tree: " << tree.maximum() << endl;
+                Type = "";
+            }
         }
         if (Type == "Minimum" || Type == "5" || Type == "minimum") {
-            cout << "Minimum element in the tree: " << tree.minimum() << endl;
-            Type = "";
+            if (root == -1) {
+                cout << "Tree is empty!" << endl;
+                Type = "";
+            }
+            else {
+                cout << "Minimum element in the tree: " << tree.minimum() << endl;
+                Type = "";
+            }
+        }
+        if (fl) {
+            {
+                lock_guard<mutex>lock(mtx);
+                operationDone = true;
+            }
+            cv.notify_one();
         }
         if (Type == "Exit" || Type == "6" || Type == "exit") {
             window.close();
-            return 0;
         }
         for (int i = 0; i < nodes.size(); i++) {
             if (pos[i].first == -1)
@@ -176,4 +208,5 @@ int main()
         }
         window.display();
     }
+    first.join();
 }
