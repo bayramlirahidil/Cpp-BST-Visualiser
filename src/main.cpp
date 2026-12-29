@@ -37,7 +37,9 @@ void input() {
         cout << "3. Search\n";
         cout << "4. Maximum\n";
         cout << "5. Minimum\n";
-        cout << "6. Exit\n";
+        cout << "6. Predecessor\n";
+        cout << "7. Successor\n";
+        cout << "8. Exit\n";
         string Type;
         long long Val;
         bool flag = false;
@@ -59,7 +61,17 @@ void input() {
         else if (Type == "Maximum" || Type == "Minimum" || Type == "4" || Type == "5" || Type == "maximum" || Type == "minimum") {
             flag = true;
         }
-        else if (Type == "Exit" || Type == "6" || Type == "exit") {
+        else if (Type == "Predecessor" || Type == "predecessor" || Type == "6") {
+            cout << "Enter the value: \n";
+            cin >> Val;
+            flag = true;
+        }
+        else if (Type == "Successor" || Type == "successor" || Type == "7") {
+            cout << "Enter the value: \n";
+            cin >> Val;
+            flag = true;
+        }
+        else if (Type == "Exit" || Type == "8" || Type == "exit") {
             cout << "Bye! \n";
             flag = true;
         }
@@ -72,7 +84,7 @@ void input() {
         type = Type;
         newoperation = flag;
         mtx.unlock();
-        if (Type == "Exit" || Type == "exit" || Type == "6") {
+        if (Type == "Exit" || Type == "exit" || Type == "8") {
             return;
         }
         unique_lock<mutex>lock(mtx);
@@ -158,6 +170,42 @@ int main()
                 Type = "";
             }
         }
+        if (Type == "Predecessor" || Type == "predecessor" || Type == "6") {
+            if (root == -1) {
+                cout << "Tree is empty!" << endl;
+                Type = "";
+            }
+            else if (!tree.search(Val)) {
+                cout << "The value does not exist in the tree! \n";
+                Type = "";
+            }
+            else if (tree.minimum() >= Val) {
+                cout << "Predecessor does not exist. \n";
+                Type = "";
+            }
+            else {
+                cout << tree.predecessor(Val) << "\n";
+                Type = "";
+            }
+        }
+        if (Type == "Successor" || Type == "successor" || Type == "7") {
+            if (root == -1) {
+                cout << "Tree is empty!" << endl;
+                Type = "";
+            }
+            else if (!tree.search(Val)) {
+                cout << "The value does not exist in the tree! \n";
+                Type = "";
+            }
+            else if (tree.maximum() <= Val) {
+                cout << "Successor does not exist. \n";
+                Type = "";
+            }
+            else {
+                cout << tree.successor(Val) << "\n";
+                Type = "";
+            }
+        }
         if (fl) {
             {
                 lock_guard<mutex>lock(mtx);
@@ -165,7 +213,7 @@ int main()
             }
             cv.notify_one();
         }
-        if (Type == "Exit" || Type == "6" || Type == "exit") {
+        if (Type == "Exit" || Type == "8" || Type == "exit") {
             window.close();
         }
         for (int i = 0; i < nodes.size(); i++) {
