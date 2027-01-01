@@ -19,4 +19,7 @@ add_executable(Cpp-BST-Visualiser
                 src/main.cpp
                 src/BST.cpp
                 src/BST.h)
+add_custom_command(TARGET Cpp-BST-Visualiser POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:Cpp-BST-Visualiser>/assets)
 target_link_libraries(Cpp-BST-Visualiser PRIVATE SFML::Graphics)

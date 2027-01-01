@@ -7,7 +7,7 @@ vector<pair<int, pair<int, int>>>nodes;
 vector<pair<float, float>>pos;
 vector<bool>colors;
 string type;
-long long val;
+int val;
 bool newoperation = false;
 condition_variable cv;
 bool operationDone = false;
@@ -20,6 +20,14 @@ void traverse(int node, int val) {
         traverse(nodes[node].second.first, val);
     else if (val > nodes[node].first)
         traverse(nodes[node].second.second, val);
+}
+bool readValue(int &x) {
+    if (cin >> x)
+        return true;
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "Invalid number.\n";
+    return false;
 }
 void calculatePositions(int idx, float x, float y, float offset)
 {
@@ -41,35 +49,31 @@ void input() {
         cout << "7. Successor\n";
         cout << "8. Exit\n";
         string Type;
-        long long Val;
+        int Val = 0;
         bool flag = false;
-        cin >> Type;
+        if (!(cin >> Type))
+            Type = "Exit";
         if (Type == "Insert" || Type == "1" || Type == "insert") {
             cout << "Enter the value you want to insert into the tree: \n";
-            cin >> Val;
-            flag = true;
+            flag = readValue(Val);
         } else if (Type == "Delete" || Type == "2" || Type == "delete") {
             cout << "Enter the value you want to delete from the tree: \n";
-            cin >> Val;
-            flag = true;
+            flag = readValue(Val);
         }
         else if (Type == "Search" || Type == "3" || Type == "search") {
             cout << "Enter the value you want to search for in the tree: \n";
-            cin >> Val;
-            flag = true;
+            flag = readValue(Val);
         }
         else if (Type == "Maximum" || Type == "Minimum" || Type == "4" || Type == "5" || Type == "maximum" || Type == "minimum") {
             flag = true;
         }
         else if (Type == "Predecessor" || Type == "predecessor" || Type == "6") {
             cout << "Enter the value: \n";
-            cin >> Val;
-            flag = true;
+            flag = readValue(Val);
         }
         else if (Type == "Successor" || Type == "successor" || Type == "7") {
             cout << "Enter the value: \n";
-            cin >> Val;
-            flag = true;
+            flag = readValue(Val);
         }
         else if (Type == "Exit" || Type == "8" || Type == "exit") {
             cout << "Bye! \n";
@@ -101,9 +105,9 @@ int main()
         );
     BST tree;
     string Type = "";
-    long long Val;
+    int Val;
     bool fl = false;
-    sf::Font font("C:/Windows/Fonts/arial.ttf");
+    sf::Font font("assets/DejaVuSans.ttf");
     while (window.isOpen()) {
         while (const optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {
@@ -256,5 +260,6 @@ int main()
         }
         window.display();
     }
-    first.join();
+    if (first.joinable())
+        first.detach();
 }
